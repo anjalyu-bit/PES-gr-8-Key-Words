@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perimeter & Area – Keywords Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f5f7fb;color:#263238;padding:40px 20px}
+header{text-align:center;margin-bottom:35px}
+header h1{font-size:2.2rem;color:#2c4a6b;margin-bottom:10px}
+header p{font-size:1.05rem;color:#667085}
+.flashcard-container{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.flashcard{height:210px;perspective:1000px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flashcard.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:absolute;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.10)}
+.card-front{background:#dceaf7;border:2px solid #b4cee5}
+.card-front h2{color:#234b6f;font-size:1.5rem}
+.card-back{background:#fff3d6;border:2px solid #ead59f;transform:rotateY(180deg)}
+.card-back p{font-size:1.08rem;line-height:1.6;color:#4d4d4d}
+.hint{display:block;margin-top:15px;font-size:.8rem;color:#718096;font-weight:normal}
+footer{text-align:center;margin-top:35px;color:#777;font-size:.9rem}
+@media(max-width:600px){header h1{font-size:1.7rem}.flashcard-container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Perimeter &amp; Area – Keywords</h1>
+<p>Click or tap a flashcard to reveal its meaning.</p>
+</header>
+<div class="flashcard-container" id="flashcards"></div>
+<footer>Click the card again to see the keyword.</footer>
+<script>
+const cards=[
+["Perimeter","The total distance around the boundary of a shape."],
+["Area","The amount of surface covered by a flat shape."],
+["Rectangle","A four-sided shape with four right angles and opposite sides equal."],
+["Square","A four-sided shape with four equal sides and four right angles."],
+["Diagonal","A line segment joining two opposite corners of a shape."],
+["Parallelogram","A quadrilateral with both pairs of opposite sides parallel."],
+["Rhombus","A quadrilateral with all four sides equal in length."],
+["Trapezium","A quadrilateral with one pair of parallel sides."],
+["Quadrilateral","A closed shape with four sides."],
+["Polygon","A closed flat shape made up of three or more straight sides."],
+["Base and Height","The base is a chosen side, and the height is the perpendicular distance from it to the opposite side."],
+["Parallel Sides","Sides that always remain the same distance apart and never meet."],
+["Semi-circle","Half of a circle formed by dividing a circle along its diameter."],
+["Radius","The distance from the centre of a circle to its boundary."],
+["Diameter","A line passing through the centre of a circle with endpoints on the circle."],
+["Semi-circular Ring","The region between two semi-circles with the same centre."],
+["Shaded Region","The highlighted part of a figure whose area needs to be found."],
+["Unit Conversion","Changing a measurement from one unit to another equivalent unit."]
+];
+const container=document.getElementById("flashcards");
+cards.forEach(([term,definition])=>{
+ const f=document.createElement("div");
+ f.className="flashcard";
+ f.tabIndex=0;
+ f.setAttribute("role","button");
+ f.setAttribute("aria-label",term+" flashcard. Click to flip.");
+ f.innerHTML=`<div class="card-inner"><div class="card-front"><h2>${term}<span class="hint">Click to reveal meaning</span></h2></div><div class="card-back"><p>${definition}</p></div></div>`;
+ const flip=()=>f.classList.toggle("flipped");
+ f.addEventListener("click",flip);
+ f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+ container.appendChild(f);
+});
+</script>
+</body>
+</html>
